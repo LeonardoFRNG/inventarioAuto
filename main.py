@@ -5,6 +5,7 @@
 # Ver productos — mostrar todos los productos con su nombre, precio y cantidad.
 # Ver estadísticas — mostrar el producto más caro, el más barato y el valor total del inventario (precio × cantidad de cada producto sumados).
 # Salir
+import csv
 inventario = []
 
 def agregar_producto ():
@@ -68,12 +69,23 @@ def ver_estadisticas():
         print(f"Total de los productos: {cantidad_productos}")
         print(f"Valor total del inventario: {total}")
 
+def guardar_csv ():
+    with open ("inventario.csv", "w") as archivo:
+        writer = csv.writer(archivo)
+        writer.writerow(["nombre", "precio", "cantidad"])
+        for producto in inventario:
+            writer.writerow([producto["nombre"], producto["precio"], producto["cantidad"]])
+        print("Inventario guardado correctamente!")
+
+        
+        
 while True:
         print("===MENU INVENTARIO===")
         print("1. Agregar producto. ")
         print("2. Ver productos. ")
         print("3. Ver estadisticas. ")
-        print("4. Salir. ")
+        print("4. Guardar en CSV")
+        print("5. Salir. ")
         
         opcion = input("Ingrese una opcion: \n")
         
@@ -87,9 +99,14 @@ while True:
             ver_estadisticas()
             
         elif opcion == "4":
+            guardar_csv()
+                
+        elif opcion == "5":
             print("Saliste, vuelve pronto!")
             break
         else:
          print("Opcion invalida, intente de nuevo.")
+         
+
         
             
